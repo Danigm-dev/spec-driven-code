@@ -1,0 +1,19 @@
+kind: agent-template
+name: example-agent-template
+description: Template used to create canonical agent definitions.
+
+required_fields:
+  - kind
+  - name
+  - description
+  - role
+  - model
+  - capabilities
+  - restrictions
+  - permissions
+  - prompt
+  - compatibility
+
+notes:
+  - Use canonical capabilities instead of runtime-specific tool names.
+  - Translate runtime differences in the compatibility block.

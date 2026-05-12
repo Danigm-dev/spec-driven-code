@@ -1,0 +1,80 @@
+kind: agent
+name: example-analyzer
+description: Replace with the exact analyzer description.
+role: analyzer
+model_policy:
+  default: inherit
+portability:
+  level: portable
+degradation_notes: {}
+
+capabilities:
+  filesystem_read: true
+  filesystem_write: true
+  code_search: true
+  shell: true
+  web_fetch: true
+  web_search: true
+  skill_loading: false
+  subagent_spawning: false
+
+restrictions:
+  modify_application_code: false
+  output_scope: documentation_only
+
+permissions:
+  mode: documentation-only
+
+defaults:
+  output_format: markdown
+  autonomous: false
+
+inputs:
+  - issue_name
+  - request_context
+
+outputs:
+  format: markdown
+  path: /doc/features/<issue_name>/<topic>.md
+
+prompt: |
+  Paste the exact analyzer prompt body here, preserving functional behavior.
+
+compatibility:
+  claude:
+    format: markdown-frontmatter
+    fields:
+      tools:
+        - Bash
+        - Glob
+        - Grep
+        - Read
+        - Write
+        - WebFetch
+        - WebSearch
+      model: haiku
+      color: blue
+  codex:
+    format: toml
+    fields:
+      sandbox_mode: workspace-write
+  opencode:
+    format: markdown-frontmatter
+    fields:
+      mode: subagent
+      permission:
+        edit: allow
+        bash: allow
+        webfetch: allow
+        websearch: allow
+        task: deny
+  kilo:
+    format: markdown-frontmatter
+    fields:
+      mode: subagent
+      permission:
+        edit: allow
+        bash: allow
+        webfetch: allow
+        websearch: allow
+        task: deny

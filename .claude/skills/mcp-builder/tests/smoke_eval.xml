@@ -1,0 +1,6 @@
+<evaluation>
+  <qa_pair>
+    <question>Use the available tools to find the smoke test answer. Return only the final answer.</question>
+    <answer>42</answer>
+  </qa_pair>
+</evaluation>
